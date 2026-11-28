@@ -35,7 +35,7 @@ function calculateSolar(event) {
 
   if (!Number.isFinite(size) || !Number.isFinite(sunHours) || !Number.isFinite(price) || !Number.isFinite(systemCost) ||
       size <= 0 || sunHours <= 0 || price <= 0 || systemCost <= 0) {
-    result.textContent = "Please enter a number greater than zero in each box.";
+    showSolarError("Please enter a number greater than zero in each box.");
     result.classList.add("result-error");
   } else {
     result.classList.remove("result-error");
@@ -45,8 +45,20 @@ function calculateSolar(event) {
     var yearlySaving = monthlySaving * 12;
     var carbonSaved = dailyEnergy * 365 * 0.82;
 
-    result.textContent = "Estimated energy: " + dailyEnergy.toFixed(2) + " kWh per day (" + monthlyEnergy.toFixed(2) + " kWh per month). Estimated saving: ₹" + monthlySaving.toFixed(2) + " per month. Simple payback: " + (systemCost / yearlySaving).toFixed(1) + " years. CO₂ avoided: " + carbonSaved.toFixed(0) + " kg per year.";
+    document.getElementById("solar-placeholder").hidden = true;
+    document.getElementById("solar-results").hidden = false;
+    document.getElementById("solar-daily").textContent = dailyEnergy.toFixed(2) + " kWh";
+    document.getElementById("solar-monthly").textContent = monthlyEnergy.toFixed(2) + " kWh";
+    document.getElementById("solar-saving").textContent = "₹" + monthlySaving.toFixed(2);
+    document.getElementById("solar-payback").textContent = (systemCost / yearlySaving).toFixed(1) + " years";
+    document.getElementById("solar-carbon").textContent = carbonSaved.toFixed(0) + " kg";
   }
+}
+
+function showSolarError(message) {
+  document.getElementById("solar-placeholder").hidden = false;
+  document.getElementById("solar-placeholder").textContent = message;
+  document.getElementById("solar-results").hidden = true;
 }
 
 // Show one appliance's estimated daily energy and monthly cost.
@@ -61,7 +73,7 @@ function calculateAppliance(event) {
   var result = document.getElementById("appliance-result");
 
   if (!Number.isFinite(hours) || !Number.isFinite(price) || hours < 0 || hours > 24 || price <= 0 || appliance === undefined) {
-    result.textContent = "Please enter hours from 0 to 24 and a price greater than zero.";
+    showApplianceError("Please enter hours from 0 to 24 and a price greater than zero.");
     result.classList.add("result-error");
   } else {
     result.classList.remove("result-error");
@@ -73,8 +85,25 @@ function calculateAppliance(event) {
       savingTip = "This appliance uses quite a lot in this example. " + savingTip;
     }
 
-    result.textContent = appliance.name.toUpperCase() + " uses about " + dailyEnergy.toFixed(2) + " kWh each day. Estimated monthly cost: ₹" + monthlyCost.toFixed(2) + ". Tip: " + savingTip;
+    document.getElementById("appliance-placeholder").hidden = true;
+    document.getElementById("appliance-results").hidden = false;
+    document.getElementById("appliance-daily").textContent = dailyEnergy.toFixed(2) + " kWh";
+    document.getElementById("appliance-cost").textContent = "₹" + monthlyCost.toFixed(2);
+    document.getElementById("appliance-tip").textContent = "Tip: " + savingTip;
+
+    var meterPercent = Math.min((dailyEnergy / 10) * 100, 100);
+    document.getElementById("energy-meter").hidden = false;
+    document.getElementById("meter-fill").style.width = meterPercent + "%";
+    document.getElementById("meter-label").textContent = dailyEnergy.toFixed(2) + " kWh per day";
   }
+}
+
+function showApplianceError(message) {
+  document.getElementById("appliance-placeholder").hidden = false;
+  document.getElementById("appliance-placeholder").textContent = message;
+  document.getElementById("appliance-results").hidden = true;
+  document.getElementById("energy-meter").hidden = true;
+  document.getElementById("appliance-tip").textContent = "";
 }
 
 // Put the sample values back when either form is reset.
@@ -83,7 +112,17 @@ function resetResult(event) {
   var resultId = form.id === "solar-form" ? "solar-result" : "appliance-result";
   var label = form.id === "solar-form" ? "Your solar estimate will appear here." : "Your appliance estimate will appear here.";
   var result = document.getElementById(resultId);
-  result.textContent = label;
+  if (form.id === "solar-form") {
+    document.getElementById("solar-placeholder").hidden = false;
+    document.getElementById("solar-placeholder").textContent = label;
+    document.getElementById("solar-results").hidden = true;
+  } else {
+    document.getElementById("appliance-placeholder").hidden = false;
+    document.getElementById("appliance-placeholder").textContent = label;
+    document.getElementById("appliance-results").hidden = true;
+    document.getElementById("energy-meter").hidden = true;
+    document.getElementById("appliance-tip").textContent = "";
+  }
   result.classList.remove("result-error");
 }
 
