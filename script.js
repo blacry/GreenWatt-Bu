@@ -7,6 +7,15 @@ var appliances = [
   { name: "Air conditioner", watts: 1500, tip: "Closing doors and setting a moderate temperature can reduce use." }
 ];
 
+// Format money as Indian rupees, including thousands separators.
+function formatRupees(amount) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    minimumFractionDigits: 2
+  }).format(amount);
+}
+
 // Fill the appliance list using a loop and the appliance array.
 function addApplianceOptions() {
   var menu = document.getElementById("appliance");
@@ -49,7 +58,7 @@ function calculateSolar(event) {
     document.getElementById("solar-results").hidden = false;
     document.getElementById("solar-daily").textContent = dailyEnergy.toFixed(2) + " kWh";
     document.getElementById("solar-monthly").textContent = monthlyEnergy.toFixed(2) + " kWh";
-    document.getElementById("solar-saving").textContent = "₹" + monthlySaving.toFixed(2);
+    document.getElementById("solar-saving").textContent = formatRupees(monthlySaving);
     document.getElementById("solar-payback").textContent = (systemCost / yearlySaving).toFixed(1) + " years";
     document.getElementById("solar-carbon").textContent = carbonSaved.toFixed(0) + " kg";
   }
@@ -88,13 +97,14 @@ function calculateAppliance(event) {
     document.getElementById("appliance-placeholder").hidden = true;
     document.getElementById("appliance-results").hidden = false;
     document.getElementById("appliance-daily").textContent = dailyEnergy.toFixed(2) + " kWh";
-    document.getElementById("appliance-cost").textContent = "₹" + monthlyCost.toFixed(2);
+    document.getElementById("appliance-cost").textContent = formatRupees(monthlyCost);
     document.getElementById("appliance-tip").textContent = "Tip: " + savingTip;
 
     var meterPercent = Math.min((dailyEnergy / 10) * 100, 100);
     document.getElementById("energy-meter").hidden = false;
     document.getElementById("meter-fill").style.width = meterPercent + "%";
-    document.getElementById("meter-label").textContent = dailyEnergy.toFixed(2) + " kWh per day";
+    document.getElementById("meter-track").setAttribute("aria-valuenow", Math.min(dailyEnergy, 10).toFixed(2));
+    document.getElementById("meter-label").textContent = dailyEnergy.toFixed(2) + " kWh per day (scale: 0 to 10)";
   }
 }
 
@@ -103,6 +113,7 @@ function showApplianceError(message) {
   document.getElementById("appliance-placeholder").textContent = message;
   document.getElementById("appliance-results").hidden = true;
   document.getElementById("energy-meter").hidden = true;
+  document.getElementById("meter-track").setAttribute("aria-valuenow", "0");
   document.getElementById("appliance-tip").textContent = "";
 }
 
@@ -121,6 +132,7 @@ function resetResult(event) {
     document.getElementById("appliance-placeholder").textContent = label;
     document.getElementById("appliance-results").hidden = true;
     document.getElementById("energy-meter").hidden = true;
+    document.getElementById("meter-track").setAttribute("aria-valuenow", "0");
     document.getElementById("appliance-tip").textContent = "";
   }
   result.classList.remove("result-error");

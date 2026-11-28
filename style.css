@@ -98,3 +98,8 @@ input:focus, select:focus { outline: 3px solid #b7ddc4; border-color: var(--gree
   .form-grid input, .form-grid select { margin-bottom: 8px; }
   .footer-row { align-items: flex-start; flex-direction: column; gap: 0; padding: 10px 0; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
