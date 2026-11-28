@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate household appliance energy and possible solar savings.">
+  <title>Energy Calculator | GreenWatt</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="logo" href="index.html">GreenWatt</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="calculator.html">Energy Calculator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <p class="eyebrow">Try the examples</p>
+    <h1>Energy Calculator</h1>
+    <p class="intro-text">Change the sample values and press Calculate. The results are estimates for a school project.</p>
+
+    <section class="calculator-card" aria-labelledby="solar-title">
+      <h2 id="solar-title">Solar savings estimate</h2>
+      <p class="small-note">Daily energy = system size × sunlight hours × 0.75. Monthly savings = daily energy × 30 × electricity price.</p>
+      <form id="solar-form">
+        <div class="form-grid">
+          <label for="solar-size">Solar system size (kW)</label>
+          <input id="solar-size" type="number" min="0.1" max="100" step="0.1" value="3" required>
+
+          <label for="sun-hours">Sunlight hours per day</label>
+          <input id="sun-hours" type="number" min="1" max="10" step="0.1" value="5" required>
+
+          <label for="solar-price">Electricity price (₹ per kWh)</label>
+          <input id="solar-price" type="number" min="1" max="100" step="0.1" value="8" required>
+
+          <label for="solar-cost">Solar system cost (₹)</label>
+          <input id="solar-cost" type="number" min="1" max="100000000" step="1000" value="180000" required>
+        </div>
+        <div class="button-row">
+          <button class="button" type="submit">Calculate solar estimate</button>
+          <button class="button button-light" type="reset">Reset</button>
+        </div>
+      </form>
+      <p class="result" id="solar-result" aria-live="polite">Your solar estimate will appear here.</p>
+    </section>
+
+    <section class="calculator-card" aria-labelledby="appliance-title">
+      <h2 id="appliance-title">Appliance energy estimate</h2>
+      <p class="small-note">Energy per day = appliance power × hours used ÷ 1,000.</p>
+      <form id="appliance-form">
+        <div class="form-grid">
+          <label for="appliance">Choose an appliance</label>
+          <select id="appliance" required></select>
+
+          <label for="hours-used">Hours used each day</label>
+          <input id="hours-used" type="number" min="0" max="24" step="0.5" value="5" required>
+
+          <label for="appliance-price">Electricity price (₹ per kWh)</label>
+          <input id="appliance-price" type="number" min="1" max="100" step="0.1" value="8" required>
+        </div>
+        <div class="button-row">
+          <button class="button" type="submit">Calculate appliance use</button>
+          <button class="button button-light" type="reset">Reset</button>
+        </div>
+      </form>
+      <p class="result" id="appliance-result" aria-live="polite">Your appliance estimate will appear here.</p>
+    </section>
+
+    <section class="formula-box">
+      <h2>What the calculator uses</h2>
+      <ul>
+        <li>Solar daily energy = system size × sunlight hours × 0.75.</li>
+        <li>Solar monthly savings = daily energy × 30 × electricity price.</li>
+        <li>Appliance daily energy = watts × hours ÷ 1,000.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>GreenWatt · Renewable Energy Project</p>
+      <p><a href="index.html">Back to Home</a></p>
+    </div>
+  </footer>
+</body>
+</html>
