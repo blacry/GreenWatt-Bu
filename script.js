@@ -29,7 +29,7 @@ function addApplianceOptions() {
   }
 }
 
-// Show an estimated solar energy amount and monthly bill saving.
+// Show an estimated solar energy amount and monthly bill savings.
 function calculateSolar(event) {
   event.preventDefault();
   var sizeText = document.getElementById("solar-size").value;
@@ -42,26 +42,20 @@ function calculateSolar(event) {
   var systemCost = Number(costText);
   var result = document.getElementById("solar-result");
 
-  if (!Number.isFinite(size) || !Number.isFinite(sunHours) || !Number.isFinite(price) || !Number.isFinite(systemCost) ||
-      size <= 0 || sunHours <= 0 || price <= 0 || systemCost <= 0) {
-    showSolarError("Please enter a number greater than zero in each box.");
-    result.classList.add("result-error");
-  } else {
-    result.classList.remove("result-error");
-    var dailyEnergy = size * sunHours * 0.75;
-    var monthlyEnergy = dailyEnergy * 30;
-    var monthlySaving = monthlyEnergy * price;
-    var yearlySaving = monthlySaving * 12;
-    var carbonSaved = dailyEnergy * 365 * 0.82;
+  result.classList.remove("result-error");
+  var dailyEnergy = size * sunHours * 0.75;
+  var monthlyEnergy = dailyEnergy * 30;
+  var monthlySaving = monthlyEnergy * price;
+  var yearlySaving = monthlySaving * 12;
+  var carbonSaved = dailyEnergy * 365 * 0.82;
 
-    document.getElementById("solar-placeholder").hidden = true;
-    document.getElementById("solar-results").hidden = false;
-    document.getElementById("solar-daily").textContent = dailyEnergy.toFixed(2) + " kWh";
-    document.getElementById("solar-monthly").textContent = monthlyEnergy.toFixed(2) + " kWh";
-    document.getElementById("solar-saving").textContent = formatRupees(monthlySaving);
-    document.getElementById("solar-payback").textContent = (systemCost / yearlySaving).toFixed(1) + " years";
-    document.getElementById("solar-carbon").textContent = carbonSaved.toFixed(0) + " kg";
-  }
+  document.getElementById("solar-placeholder").hidden = true;
+  document.getElementById("solar-results").hidden = false;
+  document.getElementById("solar-daily").textContent = dailyEnergy.toFixed(2) + " kWh";
+  document.getElementById("solar-monthly").textContent = monthlyEnergy.toFixed(2) + " kWh";
+  document.getElementById("solar-saving").textContent = formatRupees(monthlySaving);
+  document.getElementById("solar-payback").textContent = (systemCost / yearlySaving).toFixed(1) + " years";
+  document.getElementById("solar-carbon").textContent = carbonSaved.toFixed(0) + " kg";
 }
 
 function showSolarError(message) {
@@ -80,11 +74,7 @@ function calculateAppliance(event) {
   var price = Number(priceText);
   var appliance = appliances[Number(menu.value)];
   var result = document.getElementById("appliance-result");
-
-  if (!Number.isFinite(hours) || !Number.isFinite(price) || hours < 0 || hours > 24 || price <= 0 || appliance === undefined) {
-    showApplianceError("Please enter hours from 0 to 24 and a price greater than zero.");
-    result.classList.add("result-error");
-  } else {
+  
     result.classList.remove("result-error");
     var dailyEnergy = appliance.watts * hours / 1000;
     var monthlyCost = dailyEnergy * 30 * price;
@@ -105,7 +95,6 @@ function calculateAppliance(event) {
     document.getElementById("meter-fill").style.width = meterPercent + "%";
     document.getElementById("meter-track").setAttribute("aria-valuenow", Math.min(dailyEnergy, 10).toFixed(2));
     document.getElementById("meter-label").textContent = dailyEnergy.toFixed(2) + " kWh per day (scale: 0 to 10)";
-  }
 }
 
 function showApplianceError(message) {
