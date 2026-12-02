@@ -118,24 +118,8 @@ function showApplianceError(message) {
 }
 
 // Put the sample values back when either form is reset.
-function resetResult(event) {
-  var form = event.target;
-  var resultId = form.id === "solar-form" ? "solar-result" : "appliance-result";
-  var label = form.id === "solar-form" ? "Your solar estimate will appear here." : "Your appliance estimate will appear here.";
-  var result = document.getElementById(resultId);
-  if (form.id === "solar-form") {
-    document.getElementById("solar-placeholder").hidden = false;
-    document.getElementById("solar-placeholder").textContent = label;
-    document.getElementById("solar-results").hidden = true;
-  } else {
-    document.getElementById("appliance-placeholder").hidden = false;
-    document.getElementById("appliance-placeholder").textContent = label;
-    document.getElementById("appliance-results").hidden = true;
-    document.getElementById("energy-meter").hidden = true;
-    document.getElementById("meter-track").setAttribute("aria-valuenow", "0");
-    document.getElementById("appliance-tip").textContent = "";
-  }
-  result.classList.remove("result-error");
+function resetResult() {
+  location.reload()
 }
 
 // Connect the page forms to their calculator functions.
